@@ -3,7 +3,6 @@
 @section('title', 'Page 2')
 
 @section('content')
-<!--begin::App Content Header-->
 <div class="app-content-header">
     <div class="container-fluid">
         <div class="row">
@@ -21,9 +20,7 @@
         </div>
     </div>
 </div>
-<!--end::App Content Header-->
 
-<!--begin::App Content-->
 <div class="app-content">
     <div class="container-fluid">
         <div class="card">
@@ -37,5 +34,4 @@
         </div>
     </div>
 </div>
-<!--end::App Content-->
 @endsection

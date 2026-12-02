@@ -3,7 +3,6 @@
 @section('title', 'Dashboard')
 
 @section('content')
-<!--begin::App Content Header-->
 <div class="app-content-header">
     <div class="container-fluid">
         <div class="row">
@@ -21,14 +20,10 @@
         </div>
     </div>
 </div>
-<!--end::App Content Header-->
 
-<!--begin::App Content-->
 <div class="app-content">
     <div class="container-fluid">
-        <!--begin::Row-->
         <div class="row">
-            <!--begin::Col-->
             <div class="col-lg-3 col-6">
                 <div class="small-box text-bg-primary">
                     <div class="inner">
@@ -44,9 +39,7 @@
                     </a>
                 </div>
             </div>
-            <!--end::Col-->
 
-            <!--begin::Col-->
             <div class="col-lg-3 col-6">
                 <div class="small-box text-bg-success">
                     <div class="inner">
@@ -62,9 +55,7 @@
                     </a>
                 </div>
             </div>
-            <!--end::Col-->
 
-            <!--begin::Col-->
             <div class="col-lg-3 col-6">
                 <div class="small-box text-bg-warning">
                     <div class="inner">
@@ -80,9 +71,7 @@
                     </a>
                 </div>
             </div>
-            <!--end::Col-->
 
-            <!--begin::Col-->
             <div class="col-lg-3 col-6">
                 <div class="small-box text-bg-danger">
                     <div class="inner">
@@ -98,10 +87,7 @@
                     </a>
                 </div>
             </div>
-            <!--end::Col-->
         </div>
-        <!--end::Row-->
     </div>
 </div>
-<!--end::App Content-->
 @endsection

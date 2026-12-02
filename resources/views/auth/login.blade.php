@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta name="color-scheme" content="light dark" />
 
-    <!--begin::Fonts-->
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.1/index.css"
@@ -15,19 +14,14 @@
         media="print"
         onload="this.media = 'all'"
     />
-    <!--end::Fonts-->
 
-    <!--begin::Third Party Plugin(Bootstrap Icons)-->
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
         crossorigin="anonymous"
     />
-    <!--end::Third Party Plugin(Bootstrap Icons)-->
 
-    <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="{{ asset('css/adminlte.css') }}" />
-    <!--end::Required Plugin(AdminLTE)-->
 </head>
 <body class="login-page bg-body-secondary">
 <div class="login-box">
@@ -36,7 +30,6 @@
             <b>Admin</b>LTE
         </a>
     </div>
-    <!-- /.login-logo -->
     <div class="card">
         <div class="card-body login-card-body">
             <p class="login-box-msg">Masuk untuk memulai sesi Anda</p>
@@ -98,22 +91,17 @@
                             <label class="form-check-label" for="remember">Ingat saya</label>
                         </div>
                     </div>
-                    <!-- /.col -->
                     <div class="col-4">
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary">Masuk</button>
                         </div>
                     </div>
-                    <!-- /.col -->
                 </div>
             </form>
         </div>
-        <!-- /.login-card-body -->
     </div>
 </div>
-<!-- /.login-box -->
 
-<!--begin::Script-->
 <script
     src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
     crossorigin="anonymous"
@@ -123,6 +111,5 @@
     crossorigin="anonymous"
 ></script>
 <script src="{{ asset('js/adminlte.js') }}"></script>
-<!--end::Script-->
 </body>
 </html>
