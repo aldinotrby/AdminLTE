@@ -1,0 +1,70 @@
+@extends('layouts.app')
+
+@section('title', 'Menu Navigasi')
+
+@section('content')
+<div class="app-content-header">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h1 class="mb-0 fs-3">Menu Navigasi</h1>
+            </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb float-sm-end">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Menu Navigasi</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="app-content">
+    <div class="container-fluid">
+        @if (session('status'))
+            <div class="alert alert-success">{{ session('status') }}</div>
+        @endif
+
+        <div class="card">
+            <div class="card-header">
+                <a href="{{ url('/menunav/tambah') }}" class="btn btn-primary btn-sm">Baru</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Menu</th>
+                            <th>Link</th>
+                            <th>Urutan</th>
+                            <th>Induk</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($menus as $index => $row)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>{{ $row->menu }}</td>
+                                <td>{{ $row->link }}</td>
+                                <td>{{ $row->urutan }}</td>
+                                <td>{{ $row->induk }}</td>
+                                <td>
+                                    <a href="{{ url('/menunav/edit?id='.$row->id) }}">Edit</a> |
+                                    <a href="{{ url('/menunav/hapus?id='.$row->id) }}" onclick="return confirm('Hapus menu {{ $row->menu }}?')">Hapus</a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center">Belum ada menu. Klik tombol Baru untuk menambah.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
