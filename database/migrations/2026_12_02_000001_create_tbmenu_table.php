@@ -9,12 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tbmenu', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_menu');
             $table->string('menu');
             $table->string('link')->nullable();
             $table->integer('urutan')->default(0);
-            $table->string('induk')->nullable();
-            $table->timestamps();
+            $table->integer('id_induk')->default(0);
+            $table->string('target')->nullable();
         });
     }
 

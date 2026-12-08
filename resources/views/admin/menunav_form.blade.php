@@ -42,7 +42,7 @@
                 <form action="{{ $menu ? url('/menunav/edit_simpan') : url('/menunav/tambah_simpan') }}" method="post">
                     @csrf
                     @if ($menu)
-                        <input type="hidden" name="id" value="{{ $menu->id }}" />
+                        <input type="hidden" name="id_menu" value="{{ $menu->id_menu }}" />
                     @endif
                     <div class="mb-3">
                         <label for="menu" class="form-label">Menu</label>
@@ -58,12 +58,16 @@
                     </div>
                     <div class="mb-3">
                         <label for="induk" class="form-label">Induk</label>
-                        <select name="induk" id="induk" class="form-select">
-                            <option value="">Tanpa Induk</option>
-                            @foreach ($indukOptions as $option)
-                                <option value="{{ $option }}" {{ old('induk', $menu->induk ?? '') === $option ? 'selected' : '' }}>{{ $option }}</option>
+                        <select name="id_induk" id="induk" class="form-select">
+                            <option value="0">Tanpa Induk</option>
+                            @foreach ($indukOptions as $id => $option)
+                                <option value="{{ $id }}" {{ (int) old('id_induk', $menu->id_induk ?? 0) === (int) $id ? 'selected' : '' }}>{{ $option }}</option>
                             @endforeach
                         </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="target" class="form-label">Target</label>
+                        <input type="text" name="target" id="target" class="form-control" value="{{ old('target', $menu->target ?? '') }}" placeholder="_blank" />
                     </div>
                     <button type="submit" class="btn btn-primary">Simpan</button>
                     <a href="{{ url('/menunav') }}" class="btn btn-secondary">Batal</a>

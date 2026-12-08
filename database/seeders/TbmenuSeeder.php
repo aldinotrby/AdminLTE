@@ -13,18 +13,16 @@ class TbmenuSeeder extends Seeder
             return;
         }
 
-        $now = now();
-
         DB::table('tbmenu')->insert([
-            ['menu' => 'Home', 'link' => null, 'urutan' => 1, 'induk' => null, 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'About', 'link' => '?page=about', 'urutan' => 2, 'induk' => null, 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'Service', 'link' => null, 'urutan' => 3, 'induk' => null, 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'Pages', 'link' => null, 'urutan' => 4, 'induk' => null, 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'Page 1', 'link' => null, 'urutan' => 1, 'induk' => 'Pages', 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'Page 2', 'link' => null, 'urutan' => 2, 'induk' => 'Pages', 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'Page 3', 'link' => null, 'urutan' => 3, 'induk' => 'Pages', 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'Contact', 'link' => null, 'urutan' => 6, 'induk' => null, 'created_at' => $now, 'updated_at' => $now],
-            ['menu' => 'My New Menu', 'link' => 'link', 'urutan' => 4, 'induk' => null, 'created_at' => $now, 'updated_at' => $now],
+            ['menu' => 'Home', 'link' => null, 'urutan' => 1, 'id_induk' => 0, 'target' => null],
+            ['menu' => 'About', 'link' => '?page=about', 'urutan' => 2, 'id_induk' => 0, 'target' => null],
+            ['menu' => 'Service', 'link' => null, 'urutan' => 3, 'id_induk' => 0, 'target' => null],
+            ['menu' => 'Pages', 'link' => null, 'urutan' => 4, 'id_induk' => 0, 'target' => null],
+            ['menu' => 'Page 1', 'link' => null, 'urutan' => 1, 'id_induk' => 4, 'target' => null],
+            ['menu' => 'Page 2', 'link' => null, 'urutan' => 2, 'id_induk' => 4, 'target' => null],
+            ['menu' => 'Page 3', 'link' => null, 'urutan' => 3, 'id_induk' => 4, 'target' => null],
+            ['menu' => 'Contact', 'link' => null, 'urutan' => 6, 'id_induk' => 0, 'target' => null],
+            ['menu' => 'My New Menu', 'link' => 'link', 'urutan' => 4, 'id_induk' => 0, 'target' => '_blank'],
         ]);
     }
 }

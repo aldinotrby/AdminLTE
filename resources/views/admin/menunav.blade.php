@@ -40,6 +40,7 @@
                             <th>Link</th>
                             <th>Urutan</th>
                             <th>Induk</th>
+                            <th>Target</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -50,15 +51,16 @@
                                 <td>{{ $row->menu }}</td>
                                 <td>{{ $row->link }}</td>
                                 <td>{{ $row->urutan }}</td>
-                                <td>{{ $row->induk }}</td>
+                                <td>{{ $row->id_induk ? ($indukNames[$row->id_induk] ?? '-') : '-' }}</td>
+                                <td>{{ $row->target }}</td>
                                 <td>
-                                    <a href="{{ url('/menunav/edit?id='.$row->id) }}">Edit</a> |
-                                    <a href="{{ url('/menunav/hapus?id='.$row->id) }}" onclick="return confirm('Hapus menu {{ $row->menu }}?')">Hapus</a>
+                                    <a href="{{ url('/menunav/edit?id='.$row->id_menu) }}">Edit</a> |
+                                    <a href="{{ url('/menunav/hapus?id='.$row->id_menu) }}" onclick="return confirm('Hapus menu {{ $row->menu }}?')">Hapus</a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center">Belum ada menu. Klik tombol Baru untuk menambah.</td>
+                                <td colspan="7" class="text-center">Belum ada menu. Klik tombol Baru untuk menambah.</td>
                             </tr>
                         @endforelse
                     </tbody>

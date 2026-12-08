@@ -27,16 +27,17 @@ class AdminController extends Controller
 
     public function menunav(): View
     {
-        $menus = DB::table('tbmenu')->orderBy('id')->get();
+        $menus = DB::table('tbmenu')->orderBy('id_menu')->get();
+        $indukNames = DB::table('tbmenu')->pluck('menu', 'id_menu');
 
-        return view('admin.menunav', compact('menus'));
+        return view('admin.menunav', compact('menus', 'indukNames'));
     }
 
     public function menunav_tambah(): View
     {
         return view('admin.menunav_form', [
             'menu' => null,
-            'indukOptions' => DB::table('tbmenu')->orderBy('id')->pluck('menu'),
+            'indukOptions' => DB::table('tbmenu')->orderBy('id_menu')->pluck('menu', 'id_menu'),
         ]);
     }
 
@@ -46,16 +47,16 @@ class AdminController extends Controller
             'menu' => ['required', 'string', 'max:255'],
             'link' => ['nullable', 'string', 'max:255'],
             'urutan' => ['required', 'integer', 'min:0'],
-            'induk' => ['nullable', 'string', 'max:255'],
+            'id_induk' => ['nullable', 'integer', 'min:0'],
+            'target' => ['nullable', 'string', 'max:255'],
         ]);
 
         DB::table('tbmenu')->insert([
             'menu' => $data['menu'],
             'link' => $data['link'] ?? null,
             'urutan' => $data['urutan'],
-            'induk' => $data['induk'] ?: null,
-            'created_at' => now(),
-            'updated_at' => now(),
+            'id_induk' => $data['id_induk'] ?? 0,
+            'target' => $data['target'] ?: null,
         ]);
 
         return redirect('/menunav')->with('status', 'Menu baru berhasil ditambahkan.');
@@ -63,7 +64,7 @@ class AdminController extends Controller
 
     public function menunav_edit(Request $request): View|RedirectResponse
     {
-        $menu = DB::table('tbmenu')->where('id', $request->query('id'))->first();
+        $menu = DB::table('tbmenu')->where('id_menu', $request->query('id'))->first();
 
         if (! $menu) {
             return redirect('/menunav')->with('status', 'Menu tidak ditemukan.');
@@ -71,26 +72,27 @@ class AdminController extends Controller
 
         return view('admin.menunav_form', [
             'menu' => $menu,
-            'indukOptions' => DB::table('tbmenu')->where('id', '!=', $menu->id)->orderBy('id')->pluck('menu'),
+            'indukOptions' => DB::table('tbmenu')->where('id_menu', '!=', $menu->id_menu)->orderBy('id_menu')->pluck('menu', 'id_menu'),
         ]);
     }
 
     public function menunav_edit_simpan(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'id' => ['required', 'integer'],
+            'id_menu' => ['required', 'integer'],
             'menu' => ['required', 'string', 'max:255'],
             'link' => ['nullable', 'string', 'max:255'],
             'urutan' => ['required', 'integer', 'min:0'],
-            'induk' => ['nullable', 'string', 'max:255'],
+            'id_induk' => ['nullable', 'integer', 'min:0'],
+            'target' => ['nullable', 'string', 'max:255'],
         ]);
 
-        DB::table('tbmenu')->where('id', $data['id'])->update([
+        DB::table('tbmenu')->where('id_menu', $data['id_menu'])->update([
             'menu' => $data['menu'],
             'link' => $data['link'] ?? null,
             'urutan' => $data['urutan'],
-            'induk' => $data['induk'] ?: null,
-            'updated_at' => now(),
+            'id_induk' => $data['id_induk'] ?? 0,
+            'target' => $data['target'] ?: null,
         ]);
 
         return redirect('/menunav')->with('status', 'Menu berhasil diubah.');
@@ -98,7 +100,7 @@ class AdminController extends Controller
 
     public function menunav_hapus(Request $request): RedirectResponse
     {
-        DB::table('tbmenu')->where('id', $request->query('id'))->delete();
+        DB::table('tbmenu')->where('id_menu', $request->query('id'))->delete();
 
         return redirect('/menunav')->with('status', 'Menu berhasil dihapus.');
     }
