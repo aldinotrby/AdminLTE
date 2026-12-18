@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CobaController;
 use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,5 +35,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/artikel/edit_simpan', [AdminController::class, 'artikel_edit_simpan']);
     Route::get('/artikel/hapus', [AdminController::class, 'artikel_hapus']);
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
-    Route::get('/laporan', [CobaController::class,'laporan']);
+    Route::get('/laporan', [CobaController::class, 'laporan']);
 });

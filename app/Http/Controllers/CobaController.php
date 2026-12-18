@@ -3,13 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Bidang;
-use Illuminate\Http\Request;
 
 class CobaController extends Controller
 {
     public function laporan()
     {
-        $bidangs = Bidang::with(['subbidangs.items'])->get();
+        $bidangs = Bidang::with(['subbidangs' => fn ($query) => $query->orderBy('id_subbidang'), 'subbidangs.items' => fn ($query) => $query->orderBy('id_item')])->orderBy('id_bidang')->get();
         
         $totalKeseluruhan = 0;
         foreach ($bidangs as $bidang) {
@@ -20,6 +19,6 @@ class CobaController extends Controller
             }
         }
         
-        return view('laproan', compact('bidangs', 'totalKeseluruhan'));
+        return view('laporan', compact('bidangs', 'totalKeseluruhan'));
     }
 }

@@ -171,6 +171,12 @@
                                     <p>Artikel Blog</p>
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('/laporan') }}" class="nav-link {{ request()->is('laporan*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-circle"></i>
+                                    <p>Laporan</p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 </ul>
