@@ -37,6 +37,7 @@
                     <thead>
                         <tr>
                             <th>No</th>
+                            <th>Gambar</th>
                             <th>Judul</th>
                             <th>Kategori</th>
                             <th>Tanggal</th>
@@ -48,6 +49,13 @@
                         @forelse ($posts as $index => $row)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
+                                <td>
+                                    @if (! empty($row->gambar))
+                                        <img src="{{ asset($row->gambar) }}" alt="Gambar {{ $row->judul_post }}" width="70" height="46" style="object-fit: cover; border-radius: 4px;" />
+                                    @else
+                                        <span class="d-inline-flex align-items-center justify-content-center text-muted border rounded" style="width: 70px; height: 46px; background: #f4f4f4;" title="Belum ada gambar">&mdash;</span>
+                                    @endif
+                                </td>
                                 <td>{{ trim((string) $row->judul_post) !== '' ? $row->judul_post : '(tanpa judul)' }}</td>
                                 <td>{{ $row->kategori ?? '-' }}</td>
                                 <td>{{ $row->tgl_post }}</td>
@@ -59,7 +67,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center">Belum ada artikel. Klik tombol Baru untuk menambah.</td>
+                                <td colspan="7" class="text-center">Belum ada artikel. Klik tombol Baru untuk menambah.</td>
                             </tr>
                         @endforelse
                     </tbody>

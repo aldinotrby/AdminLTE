@@ -33,6 +33,8 @@ a:hover { color: #111; }
 .btn-primary { background: #c52d2f; color: #fff; }
 .btn-primary:hover { background: #111; color: #fff; }
 .post-body { white-space: normal; }
+.post-image { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: 4px; margin: 16px 0 4px; }
+.post-image-detail { max-height: 460px; margin: 4px 0 20px; }
 .widget { margin-bottom: 42px; }
 .widget h3 { color: #111; font-size: 20px; margin: 0 0 18px; }
 .search form { display: flex; }

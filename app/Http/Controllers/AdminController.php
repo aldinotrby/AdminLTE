@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -126,7 +128,12 @@ class AdminController extends Controller
 
     public function artikel_tambah_simpan(Request $request): RedirectResponse
     {
-        DB::table('tbpost')->insert($this->validateArtikel($request));
+        $data = $this->validateArtikel($request);
+        $data['gambar'] = $request->hasFile('gambar')
+            ? $this->simpanGambar($request->file('gambar'))
+            : null;
+
+        DB::table('tbpost')->insert($data);
 
         return redirect('/artikel')->with('status', 'Artikel baru berhasil ditambahkan.');
     }
@@ -149,15 +156,42 @@ class AdminController extends Controller
     {
         $request->validate(['id_post' => ['required', 'integer']]);
 
-        DB::table('tbpost')->where('id_post', (int) $request->input('id_post'))
-            ->update($this->validateArtikel($request));
+        $post = DB::table('tbpost')->where('id_post', (int) $request->input('id_post'))->first();
+
+        if (! $post) {
+            return redirect('/artikel')->with('status', 'Artikel tidak ditemukan.');
+        }
+
+        $data = $this->validateArtikel($request);
+        $gambarLama = $post->gambar ?? null;
+        $hapusLama = false;
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $this->simpanGambar($request->file('gambar'));
+            $hapusLama = true;
+        } elseif ($request->boolean('hapus_gambar')) {
+            $data['gambar'] = null;
+            $hapusLama = true;
+        }
+        // Tanpa file baru dan tanpa centang hapus, kolom gambar tidak disentuh.
+
+        DB::table('tbpost')->where('id_post', $post->id_post)->update($data);
+
+        if ($hapusLama) {
+            $this->hapusFileGambar($gambarLama);
+        }
 
         return redirect('/artikel')->with('status', 'Artikel berhasil diubah.');
     }
 
     public function artikel_hapus(Request $request): RedirectResponse
     {
-        DB::table('tbpost')->where('id_post', $request->query('id'))->delete();
+        $post = DB::table('tbpost')->where('id_post', $request->query('id'))->first();
+
+        if ($post) {
+            DB::table('tbpost')->where('id_post', $post->id_post)->delete();
+            $this->hapusFileGambar($post->gambar ?? null);
+        }
 
         return redirect('/artikel')->with('status', 'Artikel berhasil dihapus.');
     }
@@ -170,6 +204,8 @@ class AdminController extends Controller
             'tgl_post' => ['required', 'date_format:Y-m-d'],
             'id_kategori' => ['required', 'integer', 'exists:tbkategori,id_kategori'],
             'status' => ['required', 'integer', 'in:0,1'],
+            'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:2048'],
+            'hapus_gambar' => ['nullable', 'boolean'],
         ]);
 
         return [
@@ -179,6 +215,36 @@ class AdminController extends Controller
             'id_kategori' => (int) $data['id_kategori'],
             'status' => (int) $data['status'],
         ];
+    }
+
+    private function simpanGambar(UploadedFile $file): string
+    {
+        $folder = public_path('uploads/artikel');
+
+        if (! is_dir($folder)) {
+            mkdir($folder, 0775, true);
+        }
+
+        $ekstensi = strtolower($file->extension() ?: 'jpg');
+        $nama = now()->format('YmdHis').'-'.Str::random(10).'.'.$ekstensi;
+        $file->move($folder, $nama);
+
+        return 'uploads/artikel/'.$nama;
+    }
+
+    private function hapusFileGambar(?string $path): void
+    {
+        try {
+            if ($path) {
+                $file = public_path('uploads/artikel/'.basename($path));
+
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+        } catch (\Throwable) {
+            // File lama yang gagal dihapus tidak boleh menggagalkan simpan.
+        }
     }
 
     public function showLogin(): View|RedirectResponse

@@ -39,7 +39,7 @@
                     </div>
                 @endif
 
-                <form action="{{ $post ? url('/artikel/edit_simpan') : url('/artikel/tambah_simpan') }}" method="post">
+                <form action="{{ $post ? url('/artikel/edit_simpan') : url('/artikel/tambah_simpan') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     @if ($post)
                         <input type="hidden" name="id_post" value="{{ $post->id_post }}" />
@@ -73,6 +73,20 @@
                                 <option value="0" {{ (int) old('status', $post->status ?? 1) === 0 ? 'selected' : '' }}>Draf</option>
                             </select>
                         </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gambar" class="form-label">Gambar</label>
+                        @if ($post && ! empty($post->gambar))
+                            <div class="mb-2">
+                                <img src="{{ asset($post->gambar) }}" alt="Gambar {{ $post->judul_post }}" style="max-width: 240px; max-height: 160px; object-fit: cover; border-radius: 4px;" />
+                            </div>
+                            <div class="form-check mb-2">
+                                <input type="checkbox" name="hapus_gambar" id="hapus_gambar" class="form-check-input" value="1" />
+                                <label for="hapus_gambar" class="form-check-label">Hapus gambar ini</label>
+                            </div>
+                        @endif
+                        <input type="file" name="gambar" id="gambar" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+                        <div class="form-text">JPG, PNG, WebP, atau GIF, maksimal 2 MB. Kosongkan kalau gambarnya tidak mau diganti.</div>
                     </div>
                     <button type="submit" class="btn btn-primary">Simpan</button>
                     <a href="{{ url('/artikel') }}" class="btn btn-secondary">Batal</a>
