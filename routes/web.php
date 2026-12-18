@@ -23,4 +23,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/menunav/edit_simpan', [AdminController::class, 'menunav_edit_simpan']);
     Route::get('/menunav/hapus', [AdminController::class, 'menunav_hapus']);
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
+    Route::get('/laporan', [CobaController::class,'laporan']);
 });
