@@ -22,5 +22,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Mengisi kolom gambar tbpost yang masih kosong. Untuk database 3e
+        // yang sudah berisi, jalankan seeder ini sendiri supaya Test User
+        // di atas tidak ikut dibuat lagi:
+        //     php artisan db:seed --class=GambarPostSeeder
+        $this->call(GambarPostSeeder::class);
     }
 }

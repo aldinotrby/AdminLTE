@@ -133,7 +133,7 @@
                     data-accordion="false"
                     id="navigation">
                     <li class="nav-item menu-open">
-                        <a href="#" class="nav-link {{ request()->routeIs('dashboard') || request()->routeIs('page1') || request()->routeIs('page2') || request()->is('menunav*') || request()->is('artikel*') ? 'active' : '' }}">
+                        <a href="#" class="nav-link {{ request()->routeIs('dashboard') || request()->routeIs('page1') || request()->routeIs('page2') || request()->is('menunav*') || request()->is('artikel*') || request()->is('gambar*') || request()->is('laporan*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-speedometer"></i>
                             <p>
                                 Dashboard
@@ -169,6 +169,12 @@
                                 <a href="{{ url('/artikel') }}" class="nav-link {{ request()->is('artikel*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-circle"></i>
                                     <p>Artikel Blog</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ url('/gambar') }}" class="nav-link {{ request()->is('gambar*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-circle"></i>
+                                    <p>Gambar</p>
                                 </a>
                             </li>
                             <li class="nav-item">

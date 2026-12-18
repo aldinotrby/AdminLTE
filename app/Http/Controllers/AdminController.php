@@ -196,6 +196,24 @@ class AdminController extends Controller
         return redirect('/artikel')->with('status', 'Artikel berhasil dihapus.');
     }
 
+    /**
+     * Halaman admin yang hanya menampilkan gambar dari tabel tbpost.
+     *
+     * Query-nya sengaja hanya mengambil id_post, judul_post, dan gambar:
+     * isi artikel, kategori, dan tanggal tidak ikut diambil karena memang
+     * tidak ditampilkan di halaman ini. Judul hanya dipakai sebagai
+     * keterangan kecil di bawah tiap gambar.
+     */
+    public function gambar(): View
+    {
+        $gambars = DB::table('tbpost')
+            ->select('id_post', 'judul_post', 'gambar')
+            ->orderBy('id_post')
+            ->get();
+
+        return view('admin.gambar', compact('gambars'));
+    }
+
     private function validateArtikel(Request $request): array
     {
         $data = $request->validate([

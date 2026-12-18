@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/artikel/edit', [AdminController::class, 'artikel_edit']);
     Route::post('/artikel/edit_simpan', [AdminController::class, 'artikel_edit_simpan']);
     Route::get('/artikel/hapus', [AdminController::class, 'artikel_hapus']);
+    Route::get('/gambar', [AdminController::class, 'gambar']);
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     Route::get('/laporan', [CobaController::class, 'laporan']);
 });
