@@ -148,18 +148,6 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('page1') }}" class="nav-link {{ request()->routeIs('page1') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-circle"></i>
-                                    <p>Page 1</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('page2') }}" class="nav-link {{ request()->routeIs('page2') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-circle"></i>
-                                    <p>Page 2</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
                                 <a href="{{ url('/menunav') }}" class="nav-link {{ request()->is('menunav*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-circle"></i>
                                     <p>Menu Navigasi</p>
