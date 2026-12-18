@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('tbmenu', function (Blueprint $table) {
             $table->id('id_menu');
-            $table->string('menu');
-            $table->string('link')->nullable();
+            $table->string('menu', 100);
+            $table->string('link', 200)->default('');
             $table->integer('urutan')->default(0);
             $table->integer('id_induk')->default(0);
-            $table->string('target')->nullable();
+            $table->string('target', 10)->default('');
         });
     }
 
