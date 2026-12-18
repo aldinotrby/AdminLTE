@@ -68,7 +68,7 @@ class AdminController extends Controller
     {
         $menu = DB::table('tbmenu')->where('id_menu', $request->query('id'))->first();
 
-        if (! $menu) {
+        if (!$menu) {
             return redirect('/menunav')->with('status', 'Menu tidak ditemukan.');
         }
 
@@ -142,7 +142,7 @@ class AdminController extends Controller
     {
         $post = DB::table('tbpost')->where('id_post', $request->query('id'))->first();
 
-        if (! $post) {
+        if (!$post) {
             return redirect('/artikel')->with('status', 'Artikel tidak ditemukan.');
         }
 
@@ -158,7 +158,7 @@ class AdminController extends Controller
 
         $post = DB::table('tbpost')->where('id_post', (int) $request->input('id_post'))->first();
 
-        if (! $post) {
+        if (!$post) {
             return redirect('/artikel')->with('status', 'Artikel tidak ditemukan.');
         }
 
@@ -239,22 +239,22 @@ class AdminController extends Controller
     {
         $folder = public_path('uploads/artikel');
 
-        if (! is_dir($folder)) {
+        if (!is_dir($folder)) {
             mkdir($folder, 0775, true);
         }
 
         $ekstensi = strtolower($file->extension() ?: 'jpg');
-        $nama = now()->format('YmdHis').'-'.Str::random(10).'.'.$ekstensi;
+        $nama = now()->format('YmdHis') . '-' . Str::random(10) . '.' . $ekstensi;
         $file->move($folder, $nama);
 
-        return 'uploads/artikel/'.$nama;
+        return 'uploads/artikel/' . $nama;
     }
 
     private function hapusFileGambar(?string $path): void
     {
         try {
             if ($path) {
-                $file = public_path('uploads/artikel/'.basename($path));
+                $file = public_path('uploads/artikel/' . basename($path));
 
                 if (is_file($file)) {
                     unlink($file);
@@ -300,5 +300,13 @@ class AdminController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+
+    // BELAJAR
+    public function kategori()
+    {
+        $kategoris = DB::table('tbkategori')->get();
+        return view('admin.kategori', compact('kategoris'));
     }
 }

@@ -23,11 +23,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/page1', [AdminController::class, 'page1'])->name('page1');
     Route::get('/page2', [AdminController::class, 'page2'])->name('page2');
     Route::get('/menunav', [AdminController::class, 'menunav']);
+
+
     Route::get('/menunav/tambah', [AdminController::class, 'menunav_tambah']);
     Route::post('/menunav/tambah_simpan', [AdminController::class, 'menunav_tambah_simpan']);
     Route::get('/menunav/edit', [AdminController::class, 'menunav_edit']);
     Route::post('/menunav/edit_simpan', [AdminController::class, 'menunav_edit_simpan']);
     Route::get('/menunav/hapus', [AdminController::class, 'menunav_hapus']);
+
+
     Route::get('/artikel', [AdminController::class, 'artikel']);
     Route::get('/artikel/tambah', [AdminController::class, 'artikel_tambah']);
     Route::post('/artikel/tambah_simpan', [AdminController::class, 'artikel_tambah_simpan']);
@@ -37,4 +41,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/gambar', [AdminController::class, 'gambar']);
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     Route::get('/laporan', [CobaController::class, 'laporan']);
+
+
+    // BELAJAR
+    Route::get('/kategori', [AdminController::class, 'kategori']);
 });
