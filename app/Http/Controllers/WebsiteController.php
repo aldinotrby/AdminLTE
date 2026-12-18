@@ -74,8 +74,13 @@ class WebsiteController extends Controller
             });
         }
 
-        $posts = $query->orderByDesc('tbpost.tgl_post')->orderByDesc('tbpost.id_post')->get()
-            ->map(fn ($post) => $this->decoratePost($post));
+        // Lima artikel per halaman supaya pagination bawaan template
+        // Corlate di bawah daftar artikel benar-benar berfungsi, bukan
+        // sekadar hiasan. withQueryString menjaga filter kategori dan
+        // kata pencarian tetap terbawa saat pindah halaman.
+        $posts = $query->orderByDesc('tbpost.tgl_post')->orderByDesc('tbpost.id_post')
+            ->paginate(5)->withQueryString()
+            ->through(fn ($post) => $this->decoratePost($post));
 
         return view('website.blog', array_merge($this->blogSidebar($cari), [
             'posts' => $posts,
@@ -181,8 +186,9 @@ class WebsiteController extends Controller
     private function decoratePost(object $post): object
     {
         $post->tanggal = $this->formatTanggal((string) ($post->tgl_post ?? ''));
+        $post->tanggal_singkat = $this->formatTanggalSingkat((string) ($post->tgl_post ?? ''));
         $text = trim((string) preg_replace('/\s+/', ' ', strip_tags((string) ($post->isi_post ?? ''))));
-        $post->ringkasan = Str::limit($text, 220);
+        $post->ringkasan = Str::limit($text, 360);
 
         return $post;
     }
@@ -205,5 +211,19 @@ class WebsiteController extends Controller
         $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
         return $date->format('j').' '.$bulan[(int) $date->format('n')].' '.$date->format('Y');
+    }
+    /**
+     * Tanggal gaya entry-meta template Corlate, mis. "07  NOV".
+     */
+    private function formatTanggalSingkat(string $value): string
+    {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', trim($value));
+        $errors = DateTimeImmutable::getLastErrors();
+
+        if ($date === false || ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0))) {
+            return '--';
+        }
+
+        return strtoupper($date->format('d  M'));
     }
 }

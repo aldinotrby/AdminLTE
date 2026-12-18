@@ -1,23 +1,119 @@
 @extends('website.blog_layout')
 
-@section('title', e($post->judul_post))
-@section('heading', 'Blog')
-@section('subheading', e($post->kategori ?? 'Artikel'))
+@section('title', 'Blog Single | Corlate')
 
 @section('content')
-    <article class="blog-item">
-        <div class="entry-meta">
-            <span class="publish_date">{{ $post->tanggal }}</span>
-            <span><i>by</i> Admin</span>
-            <span><i>in</i> {{ $post->kategori ?? 'Tanpa kategori' }}</span>
-        </div>
-        <div class="blog-content">
-            <h2>{{ $post->judul_post }}</h2>
-            @if (! empty($post->gambar))
-                <img class="post-image post-image-detail" src="{{ asset($post->gambar) }}" alt="{{ $post->judul_post }}" />
-            @endif
-            <div class="post-body">{!! nl2br(e($post->isi_post)) !!}</div>
-            <p class="back"><a class="btn btn-primary" href="{{ url('/blog') }}">Kembali ke Blog</a></p>
-        </div>
-    </article>
+                    <div class="blog-item">
+                        @if (! empty($post->gambar))
+                            <img class="img-responsive img-blog" src="{{ asset($post->gambar) }}" width="100%" alt="{{ $post->judul_post }}" />
+                        @endif
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-2 text-center">
+                                    <div class="entry-meta">
+                                        <span id="publish_date">{{ $post->tanggal_singkat }}</span>
+                                        <span><i class="fa fa-user"></i> <a href="#"> Admin</a></span>
+                                        <span><i class="fa fa-folder-open"></i> @if ($post->kategori)<a href="{{ url('/blog?kategori='.$post->id_kategori) }}">{{ $post->kategori }}</a>@else Tanpa kategori @endif</span>
+                                        <span><i class="fa fa-comment"></i> <a href="#comments">2 Comments</a></span>
+                                        <span><i class="fa fa-heart"></i><a href="#">56 Likes</a></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-10 blog-content">
+                                    <h2>{{ $post->judul_post }}</h2>
+                                    <p>{!! nl2br(e($post->isi_post)) !!}</p>
+
+                                    <div class="post-tags">
+                                        <strong>Tag:</strong> @if ($post->kategori)<a href="{{ url('/blog?kategori='.$post->id_kategori) }}">{{ $post->kategori }}</a>@else Tanpa kategori @endif
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div><!--/.blog-item-->
+
+                        <div class="media reply_section">
+                            <div class="pull-left post_reply text-center">
+                                <a href="#"><img src="{{ asset('corlate/images/blog/boy.png') }}" class="img-circle" alt="" /></a>
+                                <ul>
+                                    <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                                    <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fa fa-google-plus"></i> </a></li>
+                                </ul>
+                            </div>
+                            <div class="media-body post_reply_content">
+                                <h3>Antone L. Huges</h3>
+                                <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariaturp</p>
+                                <p><strong>Web:</strong> <a href="#">www.shapebootstrap.net</a></p>
+                            </div>
+                        </div> 
+                        
+                        <h1 id="comments_title"><span id="comments"></span>5 Comments</h1>
+                        <div class="media comment_section">
+                            <div class="pull-left post_comments">
+                                <a href="#"><img src="{{ asset('corlate/images/blog/girl.png') }}" class="img-circle" alt="" /></a>
+                            </div>
+                            <div class="media-body post_reply_comments">
+                                <h3>Marsh</h3>
+                                <h4>NOVEMBER 9, 2013 AT 9:15 PM</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>
+                                <a href="#">Reply</a>
+                            </div>
+                        </div> 
+                        <div class="media comment_section">
+                            <div class="pull-left post_comments">
+                                <a href="#"><img src="{{ asset('corlate/images/blog/boy2.png') }}" class="img-circle" alt="" /></a>
+                            </div>
+                            <div class="media-body post_reply_comments">
+                                <h3>Marsh</h3>
+                                <h4>NOVEMBER 9, 2013 AT 9:15 PM</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>
+                                <a href="#">Reply</a>
+                            </div>
+                        </div> 
+                        <div class="media comment_section">
+                            <div class="pull-left post_comments">
+                                <a href="#"><img src="{{ asset('corlate/images/blog/boy3.png') }}" class="img-circle" alt="" /></a>
+                            </div>
+                            <div class="media-body post_reply_comments">
+                                <h3>Marsh</h3>
+                                <h4>NOVEMBER 9, 2013 AT 9:15 PM</h4>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>
+                                <a href="#">Reply</a>
+                            </div>
+                        </div> 
+
+
+                        <div id="contact-page clearfix">
+                            <div class="status alert alert-success" style="display: none"></div>
+                            <div class="message_heading">
+                                <h4>Leave a Replay</h4>
+                                <p>Make sure you enter the(*)required information where indicate.HTML code is not allowed</p>
+                            </div> 
+      
+                            <form id="main-contact-form" class="contact-form" name="contact-form" method="post" action="#" onsubmit="return false" role="form">
+                                <div class="row">
+                                    <div class="col-sm-5">
+                                        <div class="form-group">
+                                            <label>Name *</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email *</label>
+                                            <input type="email" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>URL</label>
+                                            <input type="url" class="form-control">
+                                        </div>                    
+                                    </div>
+                                    <div class="col-sm-7">                        
+                                        <div class="form-group">
+                                            <label>Message *</label>
+                                            <textarea name="message" id="message" required class="form-control" rows="8"></textarea>
+                                        </div>                        
+                                        <div class="form-group">
+                                            <button type="submit" class="btn btn-primary btn-lg" required="required">Submit Message</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>     
+                        </div><!--/#contact-page-->
 @endsection
