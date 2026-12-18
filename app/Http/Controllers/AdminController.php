@@ -44,19 +44,19 @@ class AdminController extends Controller
     public function menunav_tambah_simpan(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'menu' => ['required', 'string', 'max:255'],
-            'link' => ['nullable', 'string', 'max:255'],
+            'menu' => ['required', 'string', 'max:100'],
+            'link' => ['nullable', 'string', 'max:200'],
             'urutan' => ['required', 'integer', 'min:0'],
             'id_induk' => ['nullable', 'integer', 'min:0'],
-            'target' => ['nullable', 'string', 'max:255'],
+            'target' => ['nullable', 'string', 'max:10'],
         ]);
 
         DB::table('tbmenu')->insert([
             'menu' => $data['menu'],
-            'link' => $data['link'] ?? null,
+            'link' => trim((string) ($data['link'] ?? '')),
             'urutan' => $data['urutan'],
             'id_induk' => $data['id_induk'] ?? 0,
-            'target' => $data['target'] ?: null,
+            'target' => trim((string) ($data['target'] ?? '')),
         ]);
 
         return redirect('/menunav')->with('status', 'Menu baru berhasil ditambahkan.');
@@ -80,19 +80,19 @@ class AdminController extends Controller
     {
         $data = $request->validate([
             'id_menu' => ['required', 'integer'],
-            'menu' => ['required', 'string', 'max:255'],
-            'link' => ['nullable', 'string', 'max:255'],
+            'menu' => ['required', 'string', 'max:100'],
+            'link' => ['nullable', 'string', 'max:200'],
             'urutan' => ['required', 'integer', 'min:0'],
             'id_induk' => ['nullable', 'integer', 'min:0'],
-            'target' => ['nullable', 'string', 'max:255'],
+            'target' => ['nullable', 'string', 'max:10'],
         ]);
 
         DB::table('tbmenu')->where('id_menu', $data['id_menu'])->update([
             'menu' => $data['menu'],
-            'link' => $data['link'] ?? null,
+            'link' => trim((string) ($data['link'] ?? '')),
             'urutan' => $data['urutan'],
             'id_induk' => $data['id_induk'] ?? 0,
-            'target' => $data['target'] ?: null,
+            'target' => trim((string) ($data['target'] ?? '')),
         ]);
 
         return redirect('/menunav')->with('status', 'Menu berhasil diubah.');
@@ -103,6 +103,82 @@ class AdminController extends Controller
         DB::table('tbmenu')->where('id_menu', $request->query('id'))->delete();
 
         return redirect('/menunav')->with('status', 'Menu berhasil dihapus.');
+    }
+
+    public function artikel(): View
+    {
+        $posts = DB::table('tbpost')
+            ->leftJoin('tbkategori', 'tbkategori.id_kategori', '=', 'tbpost.id_kategori')
+            ->select('tbpost.*', 'tbkategori.kategori')
+            ->orderBy('tbpost.id_post')
+            ->get();
+
+        return view('admin.artikel', compact('posts'));
+    }
+
+    public function artikel_tambah(): View
+    {
+        return view('admin.artikel_form', [
+            'post' => null,
+            'categories' => DB::table('tbkategori')->orderBy('id_kategori')->get(),
+        ]);
+    }
+
+    public function artikel_tambah_simpan(Request $request): RedirectResponse
+    {
+        DB::table('tbpost')->insert($this->validateArtikel($request));
+
+        return redirect('/artikel')->with('status', 'Artikel baru berhasil ditambahkan.');
+    }
+
+    public function artikel_edit(Request $request): View|RedirectResponse
+    {
+        $post = DB::table('tbpost')->where('id_post', $request->query('id'))->first();
+
+        if (! $post) {
+            return redirect('/artikel')->with('status', 'Artikel tidak ditemukan.');
+        }
+
+        return view('admin.artikel_form', [
+            'post' => $post,
+            'categories' => DB::table('tbkategori')->orderBy('id_kategori')->get(),
+        ]);
+    }
+
+    public function artikel_edit_simpan(Request $request): RedirectResponse
+    {
+        $request->validate(['id_post' => ['required', 'integer']]);
+
+        DB::table('tbpost')->where('id_post', (int) $request->input('id_post'))
+            ->update($this->validateArtikel($request));
+
+        return redirect('/artikel')->with('status', 'Artikel berhasil diubah.');
+    }
+
+    public function artikel_hapus(Request $request): RedirectResponse
+    {
+        DB::table('tbpost')->where('id_post', $request->query('id'))->delete();
+
+        return redirect('/artikel')->with('status', 'Artikel berhasil dihapus.');
+    }
+
+    private function validateArtikel(Request $request): array
+    {
+        $data = $request->validate([
+            'judul_post' => ['required', 'string', 'max:100'],
+            'isi_post' => ['required', 'string'],
+            'tgl_post' => ['required', 'date_format:Y-m-d'],
+            'id_kategori' => ['required', 'integer', 'exists:tbkategori,id_kategori'],
+            'status' => ['required', 'integer', 'in:0,1'],
+        ]);
+
+        return [
+            'judul_post' => trim($data['judul_post']),
+            'isi_post' => $data['isi_post'],
+            'tgl_post' => $data['tgl_post'],
+            'id_kategori' => (int) $data['id_kategori'],
+            'status' => (int) $data['status'],
+        ];
     }
 
     public function showLogin(): View|RedirectResponse

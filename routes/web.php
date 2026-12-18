@@ -1,11 +1,16 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
 });
+
+Route::get('/navigasi', [WebsiteController::class, 'navigasi']);
+Route::get('/blog', [WebsiteController::class, 'blog']);
+Route::get('/blog/detail', [WebsiteController::class, 'blogDetail']);
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AdminController::class, 'showLogin'])->name('login');
@@ -22,5 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/menunav/edit', [AdminController::class, 'menunav_edit']);
     Route::post('/menunav/edit_simpan', [AdminController::class, 'menunav_edit_simpan']);
     Route::get('/menunav/hapus', [AdminController::class, 'menunav_hapus']);
+    Route::get('/artikel', [AdminController::class, 'artikel']);
+    Route::get('/artikel/tambah', [AdminController::class, 'artikel_tambah']);
+    Route::post('/artikel/tambah_simpan', [AdminController::class, 'artikel_tambah_simpan']);
+    Route::get('/artikel/edit', [AdminController::class, 'artikel_edit']);
+    Route::post('/artikel/edit_simpan', [AdminController::class, 'artikel_edit_simpan']);
+    Route::get('/artikel/hapus', [AdminController::class, 'artikel_hapus']);
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
 });

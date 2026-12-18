@@ -30,6 +30,7 @@
         <div class="card">
             <div class="card-header">
                 <a href="{{ url('/menunav/tambah') }}" class="btn btn-primary btn-sm">Baru</a>
+                <a href="{{ url('/navigasi') }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">Lihat Website Navigasi</a>
             </div>
             <div class="card-body">
                 <table class="table table-striped">
