@@ -51,7 +51,17 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $row->menu }}</td>
                                 <td>{{ $row->link }}</td>
-                                <td>{{ $row->urutan }}</td>
+                                <td>
+                                    <a 
+                                    href="{{ url('/menunav/kurang') }}">-
+                                    </a>
+
+                                    {{ $row->urutan }}
+
+                                    <a 
+                                    href="{{ url('/menunav/tambah') }}">+
+                                    </a>
+                                </td>
                                 <td>{{ $row->id_induk ? ($indukNames[$row->id_induk] ?? '-') : '-' }}</td>
                                 <td>{{ $row->target }}</td>
                                 <td>
