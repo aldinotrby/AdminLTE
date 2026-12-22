@@ -32,8 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/menunav/hapus', [AdminController::class, 'menunav_hapus']);
 
 
-    Route::get('/menunav/utambah', [AdminController::class, 'menunav_u_tambah']);
-    Route::get('/menunav/kurang', [AdminController::class, 'menunav_u_kurang']);
+    Route::get('/menunav/urutan_tambah', [AdminController::class, 'menunav_urutan_tambah']);
+    Route::get('/menunav/urutan_kurang', [AdminController::class, 'menunav_urutan_kurang']);
 
 
     Route::get('/artikel', [AdminController::class, 'artikel']);

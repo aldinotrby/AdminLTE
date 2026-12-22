@@ -29,7 +29,7 @@ class AdminController extends Controller
 
     public function menunav(): View
     {
-        $menus = DB::table('tbmenu')->orderBy('id_menu')->get();
+        $menus = DB::table('tbmenu')->orderBy('urutan')->orderBy('id_menu')->get();
         $indukNames = DB::table('tbmenu')->pluck('menu', 'id_menu');
 
         return view('admin.menunav', compact('menus', 'indukNames'));
@@ -100,37 +100,35 @@ class AdminController extends Controller
         return redirect('/menunav')->with('status', 'Menu berhasil diubah.');
     }
 
-
-    public function menunav_u_tambah(Request $request): View|RedirectResponse
+    public function menunav_urutan_tambah(Request $request): RedirectResponse
     {
-        $menu = DB::table('tbmenu')->where('urutan', $request->query('urutan'))->first();
-
-        if (!$menu) {
-            return redirect('/menunav')->OrderBy('urutan' + 1);
-        }
-
-        return view('admin.menunav_tambah', [
-            'menu' => $menu,
-            'indukOptions' => DB::table('tbmenu')->where('urutan', '!=', $menu->id_menu)->orderBy('urutan')->pluck('menu', 'urutan'),
-        ]);
-    }
-
-
-    public function menunav_u_kurang(Request $request): View|RedirectResponse
-    {
-        $menu = DB::table('tbmenu')->where('urutan', $request->query('urutan'))->first();
+        $menu = DB::table('tbmenu')->where('id_menu', $request->query('id'))->first();
 
         if (!$menu) {
             return redirect('/menunav')->with('status', 'Menu tidak ditemukan.');
         }
 
-        return view('admin.menunav_kurang', [
-            'menu' => $menu,
-            'indukOptions' => DB::table('tbmenu')->where('urutan', '!=', $menu->id_menu)->orderBy('urutan')->pluck('menu', 'urutan'),
-        ]);
+        DB::table('tbmenu')->where('id_menu', $menu->id_menu)->increment('urutan');
+
+        return redirect('/menunav')->with('status', 'Urutan menu '.$menu->menu.' dinaikkan menjadi '.($menu->urutan + 1).'.');
     }
 
+    public function menunav_urutan_kurang(Request $request): RedirectResponse
+    {
+        $menu = DB::table('tbmenu')->where('id_menu', $request->query('id'))->first();
 
+        if (!$menu) {
+            return redirect('/menunav')->with('status', 'Menu tidak ditemukan.');
+        }
+
+        if ($menu->urutan <= 0) {
+            return redirect('/menunav')->with('status', 'Urutan menu '.$menu->menu.' sudah paling kecil (0).');
+        }
+
+        DB::table('tbmenu')->where('id_menu', $menu->id_menu)->decrement('urutan');
+
+        return redirect('/menunav')->with('status', 'Urutan menu '.$menu->menu.' diturunkan menjadi '.($menu->urutan - 1).'.');
+    }
 
     public function menunav_hapus(Request $request): RedirectResponse
     {
@@ -138,17 +136,6 @@ class AdminController extends Controller
 
         return redirect('/menunav')->with('status', 'Menu berhasil dihapus.');
     }
-
-
-
-
-
-
-
-
-
-
-
 
     public function artikel(): View
     {
@@ -352,8 +339,6 @@ class AdminController extends Controller
         $kategoris = DB::table('tbkategori')->get();
         return view('admin.kategori', compact('kategoris'));
     }
-
-
 
     
 
