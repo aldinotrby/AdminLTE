@@ -59,7 +59,7 @@
                                     {{ $row->urutan + 1}}
 
                                     <a 
-                                    href="{{ url('/menunav') }}">+
+                                    href="{{ url('/menunav') }}">+ 
                                     </a>
                                 </td>
                                 <td>{{ $row->id_induk ? ($indukNames[$row->id_induk] ?? '-') : '-' }}</td>

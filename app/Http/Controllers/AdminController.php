@@ -106,7 +106,7 @@ class AdminController extends Controller
         $menu = DB::table('tbmenu')->where('urutan', $request->query('urutan'))->first();
 
         if (!$menu) {
-            return redirect('/menunav')->OrderBy('urutan' + 1);
+            return redirect('/menunav')->OrderBy('urutan');
         }
 
         return view('admin.menunav_tambah', [
