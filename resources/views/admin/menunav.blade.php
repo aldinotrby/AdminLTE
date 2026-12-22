@@ -51,16 +51,16 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>{{ $row->menu }}</td>
                                 <td>{{ $row->link }}</td>
-                                <td>
-                                    <a 
-                                    href="{{ url('/menunav/kurang') }}">-
-                                    </a>
-
-                                    {{ $row->urutan }}
-
-                                    <a 
-                                    href="{{ url('/menunav/tambah') }}">+
-                                    </a>
+                                <td class="text-nowrap">
+                                    <a href="{{ url('/menunav/urutan_kurang?id='.$row->id_menu) }}"
+                                       class="btn btn-outline-secondary btn-sm px-2 py-0"
+                                       title="Turunkan urutan {{ $row->menu }}"
+                                       aria-label="Turunkan urutan {{ $row->menu }}">-</a>
+                                    <span class="d-inline-block text-center" style="min-width: 2rem;">{{ $row->urutan }}</span>
+                                    <a href="{{ url('/menunav/urutan_tambah?id='.$row->id_menu) }}"
+                                       class="btn btn-outline-secondary btn-sm px-2 py-0"
+                                       title="Naikkan urutan {{ $row->menu }}"
+                                       aria-label="Naikkan urutan {{ $row->menu }}">+</a>
                                 </td>
                                 <td>{{ $row->id_induk ? ($indukNames[$row->id_induk] ?? '-') : '-' }}</td>
                                 <td>{{ $row->target }}</td>
